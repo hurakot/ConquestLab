@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ConquestLab map envelope v2",
+  "description": "Описание внешнего формата; семантическая проверка выполняется SaveFiles и ProjectFiles.",
+  "type": "object",
+  "required": [
+    "SchemaVersion",
+    "Format",
+    "Category",
+    "Name",
+    "Description",
+    "SavedAtUtc",
+    "Document",
+    "Editor"
+  ],
+  "properties": {
+    "SchemaVersion": {
+      "const": 2
+    },
+    "Format": {
+      "const": "conquestlab-map"
+    },
+    "Category": {
+      "enum": [
+        "completed_map",
+        "uncompleted_map"
+      ]
+    },
+    "Name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "Description": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "SavedAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "Document": {
+      "type": "object",
+      "required": [
+        "Version",
+        "Phase",
+        "Image",
+        "Map",
+        "Factions",
+        "Balance"
+      ],
+      "properties": {
+        "Version": {
+          "const": 1
+        },
+        "Phase": {
+          "enum": [
+            "Map",
+            "Scenario"
+          ]
+        },
+        "Image": {
+          "type": "string",
+          "contentEncoding": "base64"
+        },
+        "Map": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "Factions": {
+          "type": "array"
+        },
+        "Balance": {
+          "type": "object"
+        }
+      }
+    },
+    "Editor": {
+      "type": "object",
+      "required": [
+        "Tool",
+        "Freehand",
+        "Draft"
+      ],
+      "properties": {
+        "Tool": {
+          "enum": [
+            "select",
+            "area",
+            "province",
+            "remove-area"
+          ]
+        },
+        "Freehand": {
+          "type": "boolean"
+        },
+        "HighlightFreeCells": {
+          "type": "boolean",
+          "default": false
+        },
+        "Draft": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "X",
+              "Y"
+            ],
+            "properties": {
+              "X": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "Y": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ConquestLab.App.MainWindow" Title="ConquestLab"
+        Width="1100" Height="760" MinWidth="760" MinHeight="540">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="12">
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock x:Name="StageLabel" DockPanel.Dock="Right"
+                       VerticalAlignment="Center" FontWeight="SemiBold"/>
+            <StackPanel Orientation="Horizontal" Spacing="7">
+                <Button x:Name="NewButton" Content="Новый"/>
+                <Button x:Name="OpenButton" Content="Открыть"/>
+                <Button x:Name="SaveButton" Content="Сохранить"/>
+                <Button x:Name="ThemeButton" Content="Тема"/>
+                <Button x:Name="HelpButton" Content="F1 Справка"/>
+            </StackPanel>
+        </DockPanel>
+        <Grid Grid.Row="1" ColumnDefinitions="*,12,330">
+            <Border Grid.Column="0" Background="#242A31" CornerRadius="4" ClipToBounds="True">
+                <ContentControl x:Name="MapHost" HorizontalContentAlignment="Stretch"
+                                VerticalContentAlignment="Stretch"/>
+            </Border>
+            <Border Grid.Column="2" BorderThickness="1" BorderBrush="#8A8F99" CornerRadius="4" Padding="12">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="ToolsPanel" Spacing="9"/>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+        <TextBlock Grid.Row="2" x:Name="StatusLabel" Margin="0,9,0,0" TextWrapping="Wrap"/>
+    </Grid>
+</Window>
